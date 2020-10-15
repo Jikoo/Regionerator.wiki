@@ -1,7 +1,7 @@
 Looking to support Regionerator with your plugin? It's not too hard.
 
 ## Support Area Deletion
-If you're looking to support Regionerator deleting area in which you have data stored, wipe data when the ChunkPopulateEvent is fired. Regionerator does not guarantee that chunks are deleted on first attempt, so there is no sense firing an unreliable event when an attempt is made.
+Regionerator does not provide an event for deletion because there is no guarantee that attempts are successful. Instead, you should clean up data when the ChunkPopulateEvent is fired.
 
 ## Protect Area
 If your plugin doesn't offer access to its API via a public Maven repository Regionerator can use (or if you're a real go-getter, good on you!) you'll need to implement your own `PluginHook` to protect an area from deletion.
