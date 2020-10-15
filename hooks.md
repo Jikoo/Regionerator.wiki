@@ -1,0 +1,18 @@
+Regionerator provides several hooks out of the box to support protection plugins.
+
+## Supported Plugins
+* BSkyBlock (successor of ASkyBlock) has its own deletion system which is sufficient to not require Regionerator present. It's not supported, but it doesn't need to be. Don't run Regionerator on a BSkyBlock world.
+* [Civs](https://github.com/Multitallented/Civs)
+* [Factions](https://www.spigotmc.org/resources/factions.1900/) / [FactionsUUID](https://www.spigotmc.org/resources/factionsuuid.1035/)
+* [GriefPrevention](https://github.com/TechFortress/GriefPrevention/)
+* [GriefDefender](https://www.spigotmc.org/resources/griefdefender.68900/)
+* [Lands](https://www.spigotmc.org/resources/lands.53313/)
+* [PreciousStones](https://github.com/elBukkit/PreciousStones/>PreciousStones)
+* [RedProtect](https://www.spigotmc.org/resources/redprotect.15841/)
+* [Residence](https://www.spigotmc.org/resources/residence.11480/)
+* [Towny](https://github.com/ElgarL/Towny)
+* [WorldGuard](https://dev.bukkit.org/projects/worldguard)
+* [Vanilla's spawn protection](https://minecraft.gamepedia.com/Server.properties#spawn-protection)
+
+## Adding Support
+Regionerator relies on plugins offering a public Maven-accessible API. If a plugin does not offer this, Regionerator cannot build against it. Contact the developer and ask them to either rectify this or [[implement their own hook|developing]].
