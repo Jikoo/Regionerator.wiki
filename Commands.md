@@ -23,5 +23,5 @@ All flagging parameters are arguments for a flagging subcommand, either `/region
 |----------|------------|-------------|-------|
 |\<no parameters\>|Player|Edit flag on current chunk.|`/regionerator flag`|
 |\<chunkX\> \<chunkZ\>|Player|Edit flag on specified chunk.|`/regionerator flag 1 0`|
-|\<worldName\> \<chunkX\> \<chunkZ\>|Player/Console|Edit flag on specified chunk.|`/regionerator unflag world 1 0`|
+|\<world\> \<chunkX\> \<chunkZ\>|Player/Console|Edit flag on specified chunk.|`/regionerator unflag world 1 0`|
 |selection|Player|Edit flags on all chunks in WorldEdit selection.|`/regionerator unflag selection`|
