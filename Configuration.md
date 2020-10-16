@@ -52,3 +52,4 @@ The [default configuration](https://github.com/Jikoo/Regionerator/blob/master/sr
   * `MEDIUM`: Errors print full traces when logged.
   * `HIGH`: Heavy debugging mode. Do not enable this unless you're having a serious issue - the extra logging WILL cause your server to lag.
   * `EXTREME`: Ultra-heavy debugging mode. Prints a full trace of chunk loading if it coincides with Regionerator checking chunks. Good for tracking down poorly-behaved hooks.
+* default: `LOW`
