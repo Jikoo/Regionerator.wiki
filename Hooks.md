@@ -15,4 +15,4 @@ Regionerator provides several hooks out of the box to support protection plugins
 * [Vanilla's spawn protection](https://minecraft.gamepedia.com/Server.properties#spawn-protection)
 
 ## Adding Support
-Regionerator relies on plugins offering a public Maven-accessible API. If a plugin does not offer this, Regionerator cannot build against it. Contact the developer and ask them to either rectify this or [[implement their own hook|developing]].
+Regionerator relies on plugins offering a public Maven-accessible API. If a plugin does not offer this, Regionerator cannot build against it. Contact the developer and ask them to either rectify this or [[implement their own hook|developing#protect-area]].
