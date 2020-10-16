@@ -1,6 +1,6 @@
 A collection of frequently asked questions. Please check here first before opening an issue!
 
-### My server is lagging! What can I do?
+## My server is lagging! What can I do?
 Try reducing chunks-per-deletion. After the initial run, during which there's a lot of area to delete, it runs a lot more smoothly.
 
 ## Why is it taking so long to start deleting area?
