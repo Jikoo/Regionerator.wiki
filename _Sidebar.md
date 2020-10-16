@@ -1,9 +1,9 @@
-Getting Started:
+**Getting Started**
 * [[FAQ]]
 * [[Commands]]
 * [[Configuration]]
 * [[Testing]]
 
-Developers:
+**Developer Resources**
 * [[Developing a Hook|Developing]]
 * [[Testing a Hook|Testing#testing-a-hook]]
