@@ -16,4 +16,4 @@ Regionerator provides several hooks out of the box to support protection plugins
 
 ## Adding Support
 Regionerator relies on plugins offering a public Maven-accessible API. If a plugin does not offer this, Regionerator cannot build against it. Contact the developer and ask them to either rectify this or [[implement their own hook|developing#protect-area]].  
-Anything requiring manual setup ruins the point of using a tool like Maven for dependency management. I am not going to maintain support for plugins, particularly plugins people paid someone else money for, that require me to do [a decent amount of additional manual work](https://www.appveyor.com/docs/how-to/secure-files/) (just to include, not counting updates!) and reduce the ability of others to contribute.
+Anything requiring manual setup ruins the point of using a tool like Maven for dependency management. Maintaining support for plugins, [particularly plugins people paid someone else money for](https://www.appveyor.com/docs/how-to/secure-files/), requires a decent amount of additional manual work just to include (not counting updates) and reduces the ability of others to contribute.
