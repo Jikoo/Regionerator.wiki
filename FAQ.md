@@ -1,5 +1,8 @@
 A collection of frequently asked questions. Please check here first before opening an issue!
 
+## What does this plugin actually do?
+Regionerator runs in the background, periodically trying to delete area that is considered disused from configured worlds. This results in reduced world size and refreshed area for exploration and mining.
+
 ## My server is lagging! What can I do?
 Try reducing chunks-per-deletion. After the initial run, during which there's a lot of area to delete, it runs a lot more smoothly.
 
