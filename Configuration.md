@@ -41,7 +41,7 @@ The [default configuration](https://github.com/Jikoo/Regionerator/blob/master/sr
 
 ### `hooks`
 * Child nodes are all supported plugins.
-* If the hook is enabled and the plugin is not present, Regionerator assumes you do not intend to use the plugin. If the hook is enabled and fails usability, Regionerator will pause deletion automatically so as to not accidentally wipe out a protected area.
+* If the hook is enabled and the plugin is not present, Regionerator assumes you do not intend to use the plugin. If the plugin is present and fails usability, Regionerator will pause deletion automatically so as to not accidentally wipe out a protected area.
   * If you are using an unsupported plugin that shares a name with a supported plugin, disable the hook to prevent Regionerator always starting paused.
 * default: true for all child nodes
 
