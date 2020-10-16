@@ -4,16 +4,16 @@ A collection of frequently asked questions. Please check here first before openi
 Regionerator runs in the background, periodically trying to delete area that is considered disused from configured worlds. This results in reduced world size and refreshed area for exploration and mining.
 
 ## My server is lagging! What can I do?
-Try reducing chunks-per-deletion. After the initial run, during which there's a lot of area to delete, it runs a lot more smoothly.
+Is this Regionerator's first run? If it is, try to stick it out - the initial run usually has a lot more area to delete, so it won't run as smoothly. If not, try reducing [[chunks-per-deletion|Configuration#chunks-per-deletion]].
 
 ## Why is it taking so long to start deleting area?
-Regionerator doesn't magically know what has and hasn't been visited. It needs to gather data for as long as it takes chunks to become unvisited before it can tell what's safe to delete. Regionerator does fall through to Minecraft's internal last modification timestamp, but this requires the chunk to have actually been modified (entity movement, block changes, etc.), not just visited.
+When installed, Regionerator doesn't know what has and hasn't been visited. It needs to gather data for as long as it takes chunks to become unvisited before it can tell what's safe to delete. Regionerator does fall through to Minecraft's internal last modification timestamp, but this requires the chunk to have actually been modified (entity movement, block changes, etc.), not just visited. Chunks along roads, in shops, and other frequently visited areas may not be regularly modified even if players are present.
 
 ## Why does regeneration take so long?
-If cycles are taking too long for your taste, try increasing chunks-per-deletion or decreasing ticks-per-deletion.
+If cycles are taking too long for your taste, try decreasing [[ticks-per-deletion|Configuration#ticks-per-deletion]] or increasing [[chunks-per-deletion|Configuration#chunks-per-deletion]].
 
 ## Do you support custom world generators?
-Regionerator doesn't regenerate area, it deletes it. Whatever world generator you're using will then provide the chunk when it generates again.
+Regionerator doesn't generate area, it deletes it. Whatever world generator you're using will then provide the chunk when it generates again. Unless you have changed world generators, the chunks should match roughly what they originally were. Tree and other decoration generation may cause visible lines on chunk boundaries.
 
 ## Do you support this plugin?
 Please see the [[Hooks]] page for information about current/potential new plugin support.
