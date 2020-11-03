@@ -26,7 +26,7 @@ Note that flagging must be enabled in worlds (days-till-flag-expires > 0).
 ## Deletion
 Settings for controlling the rate at which deletion considers area.
 
-### `deletion.deletion-recovery-time`
+### `deletion.recovery-time`
 * Recovery time in milliseconds between expensive operations. Recovery time is always waited between region checks.
 * default: 250
 
