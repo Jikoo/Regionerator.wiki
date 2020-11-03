@@ -1,51 +1,63 @@
 The [default configuration](https://github.com/Jikoo/Regionerator/blob/master/src/main/resources/config.yml) contains less detailed comments about node usage, but is guaranteed to be up to date.
 
-### `chunk-flag-radius`
-* A square radius around each player's position that is periodically marked as visited.
-* default: 4
+## Flagging
+Every x seconds, chunks around each player online are flagged.  
+Flags prevent deletion for a configurable amount of time, allowing players to prevent areas from being deleted simply by being active.
 
-### `seconds-per-flag`
+Default values cause a 9x9 chunk (144x144 blocks) around players to be flagged every 10 seconds.
+This means that unless players exceed a travel speed of 14.4 m/s (almost double the speed of a vanilla minecart) chunks will be continuously flagged as they pass.
+For more information on travel speeds, please check the [Minecraft Wiki](https://minecraft.gamepedia.com/Transportation#Methods). 
+
+### `flagging.seconds-per-flag`
 * Interval between periodic flagging of chunks around players in seconds.
 * default: 10
 
-### `days-till-flag-expires`
-* Duration to flag chunks as visited. Chunks that are reported to be last visited longer than this many days ago are eligible to be deleted.
-* Set to 0 to disable flagging entirely.
-* default: 7
+### `flagging.chunk-flag-radius`
+* A square radius around each player's position that is periodically marked as visited.
+* default: 4
 
-### `delete-new-unvisited-chunks`
-* If false, chunks are permanently flagged until they have been visited. Supports map pre-generation and reduces time wasted deleting untouched area.
-* If true, chunks are automatically flagged as visited using `days-till-flag-expires` when generated.
-* default: false
+### `flagging.flag-generated-chunks-until-visited`
+* Chunks are automatically flagged as visited when generated.  
+If true, the flag is set to a special value that will be overwritten once a player actually visits the area.
+This allows you to reduce load by pre-generating area for exploration and not deleting unvisited areas.
+Note that flagging must be enabled in worlds (days-till-flag-expires > 0).
+* default: true
 
-### `ticks-per-deletion`
-* Recovery delay between chunk batch deletion attempts in ticks (1/20 of a second). Guaranteed to wait between region deletions, otherwise depends on which operations are required to determine a chunk's protection state.
-* default: 5
+## Deletion
+Settings for controlling the rate at which deletion considers area.
 
-### `chunks-per-deletion`
-* The number of chunks heavily checked between deletion recovery delays (`ticks-per-deletion`). If a chunk's state can be determined with inexpensive checks, it will not count towards the total.
+### `deletion.deletion-recovery-time`
+* Recovery time in milliseconds between expensive operations. Recovery time is always waited between region checks.
+* default: 250
+
+### `deletion.expensive-checks-between-recovery`
+* The number of chunks checked using more processing-intensive operations between deletion recovery delays (`deletion.deletion-recovery-time`). If a chunk's state can be determined with inexpensive checks, it will not count towards the total.
 * Values above 1024 have no effect - a region is 1024 chunks, and the recovery delay is always used between regions.
 * default: 128
 
-### `hours-between-cycles`
+### `deletion.hours-between-cycles`
 * The amount of time to wait between deletion attempts in the same world in hours.
 * default: 12
 
-### `remember-next-cycle-time`
+### `deletion.remember-next-cycle-time`
 * Whether or not next cycle time should persist across server restarts. If false, deletion cycles will attempt to start immediately on server start.
 * default: false
 
-### `worlds`
-* List of worlds in which Regionerator is enabled.
-* default: []
+## Worlds
+Per-world settings. All settings fall through to the entry "default" if not specified.
+### `worlds.<worldname>.days-till-flag-expires`
+* Duration to flag chunks as visited. Chunks that are reported to be last visited longer than this many days ago are eligible to be deleted.
+* Set to 0 to disable flagging entirely.
+* Set to -1 to disable Regionerator in a world.
+* default: -1
 
-### `hooks`
+## `hooks`
 * Child nodes are all supported plugins.
 * If the hook is enabled and the plugin is not present, Regionerator assumes you do not intend to use the plugin. If the plugin is present and fails usability, Regionerator will pause deletion automatically so as to not accidentally wipe out a protected area.
   * If you are using an unsupported plugin that shares a name with a supported plugin, disable the hook to prevent Regionerator always starting paused.
 * default: true for all child nodes
 
-### `debug-level`
+## `debug-level`
 * Enable increasingly verbose logging.
   * `OFF`: No debug information.
   * `LOW`: Minimal status messages, periodic deletion reports.
@@ -53,3 +65,6 @@ The [default configuration](https://github.com/Jikoo/Regionerator/blob/master/sr
   * `HIGH`: Heavy debugging mode. Do not enable this unless you're having a serious issue - the extra logging WILL cause your server to lag.
   * `EXTREME`: Ultra-heavy debugging mode. Prints a full trace of chunk loading if it coincides with Regionerator checking chunks. Good for tracking down poorly-behaved hooks.
 * default: `LOW`
+
+## `config-version`
+* Controls automatic updates to config layout. Don't mess with it, you might lose settings.
