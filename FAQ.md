@@ -10,7 +10,7 @@ Is this Regionerator's first run? If it is, try to stick it out - the initial ru
 When installed, Regionerator doesn't know what has and hasn't been visited. It needs to gather data for as long as it takes chunks to become unvisited before it can tell what's safe to delete. Regionerator does fall through to Minecraft's internal last modification timestamp, but this requires the chunk to have actually been modified (entity movement, block changes, etc.), not just visited. Chunks along roads, in shops, and other frequently visited areas may not be regularly modified even if players are present.
 
 ## Why does regeneration take so long?
-If cycles are taking too long for your taste, try decreasing [[recovery-time|Configuration#deletionrecovery-time]] or increasing [[expensive-checks-between-recovery|Configuration#deletionexpensive-checks-between-recovery]].
+If cycles are taking too long for your taste, try decreasing [[recovery-time|Configuration#deletionrecovery-time]] or increasing [[expensive-checks-between-recovery|Configuration#deletionexpensive-checks-between-recovery]]. If it's still taking a long time, you're probably using a hook that is not capable of operating off the main server thread safely. Please see the [[Hooks]] page for information about current hook capabilities.
 
 ## Do you support custom world generators?
 Regionerator doesn't generate area, it deletes it. Whatever world generator you're using will then provide the chunk when it generates again. Unless you have changed world generators, the chunks should match roughly what they originally were. Tree and other decoration generation may cause visible lines on chunk boundaries.
