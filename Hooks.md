@@ -17,6 +17,9 @@ Regionerator provides several hooks out of the box to support protection plugins
 
 BSkyBlock (successor of ASkyBlock) has its own deletion system which is sufficient to not require Regionerator present. It's not supported, but it doesn't need to be. Don't run Regionerator on a BSkyBlock world.
 
+### Async Capability
+Regionerator primarily runs off the main thread to attempt to reduce server impact without affecting check speed. Unfortunately, not all protection plugins are capable of being accessed safely from other threads. To ensure that these plugins are properly checked, Regionerator must return to the main thread when checking their protections. This will cause cycles to execute much slower and is more likely to impact server performance.
+
 ## Adding Support
 Regionerator relies on plugins offering a public Maven-accessible API. If a plugin does not offer this, Regionerator cannot build against it. Contact the developer and ask them to either rectify this or [[implement their own hook|developing#protect-area]].  
 Anything requiring manual setup ruins the point of using a tool like Maven for dependency management. Maintaining support for plugins, [particularly plugins people paid someone else money for](https://www.appveyor.com/docs/how-to/secure-files/), requires a decent amount of additional manual work just to include (not counting updates) and reduces the ability of others to contribute.
