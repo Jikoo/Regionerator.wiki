@@ -8,7 +8,7 @@ Regionerator provides several hooks out of the box to support protection plugins
 |[GriefPrevention](https://github.com/TechFortress/GriefPrevention/)|✔️|
 |[GriefDefender](https://www.spigotmc.org/resources/griefdefender.68900/)|❌|
 |[Lands](https://www.spigotmc.org/resources/lands.53313/)|✔️|
-|[PreciousStones](https://github.com/elBukkit/PreciousStones/>PreciousStones)|❌|
+|[PreciousStones](https://github.com/elBukkit/PreciousStones)|❌|
 |[RedProtect](https://www.spigotmc.org/resources/redprotect.15841/)|❌|
 |[Residence](https://www.spigotmc.org/resources/residence.11480/)|❌|
 |[Towny](https://github.com/ElgarL/Towny)|❌|
