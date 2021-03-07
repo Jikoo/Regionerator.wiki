@@ -23,6 +23,36 @@ This allows you to reduce load by pre-generating area for exploration and not de
 Note that flagging must be enabled in worlds (days-till-flag-expires > 0).
 * default: true
 
+## Cache
+Cache settings control how much data Regionerator keeps loaded in memory.
+This is a balancing act between churn and memory consumption.
+Higher churn means more CPU impact as cache contents are disposed of and garbage collected.
+Lower churn means more RAM usage as cache contents stay in memory longer.
+
+In general, if you're not having problems or don't know what you're doing, don't touch these settings.
+
+### `cache.minimum-expiration-frequency`
+* The number of seconds between checks to see if contents are eligible for expiration.
+Higher values reduce churn, but allow the cache to contain data that should expire for an extra time period.
+This can result in the cache bypassing its maximum size limits.
+* default: 10
+
+### `cache.retention`
+* Minutes to cache values for. Increase to reduce churn, decrease to reduce memory usage.
+* default: 10
+
+### `cache.maximum-batch-size`
+* Maximum number of entries per batch update. If you reduce this too much, the queue will not drain successfully! Conversely, too many updates in a single batch will take too long to communicate to the database, causing slowdown in other areas.
+* default: 1024
+
+### `cache.batch-delay`
+* Milliseconds between batch updates. If you find that the queue is struggling to keep up with entries expiring, you should consider decreasing this interval.
+* default: 500
+
+### `cache.max-cache-size`
+* Maximum number of cached entries. Increase to reduce churn, decrease to reduce memory usage. The default is set to approximately 25x25 regions, which is a square with a side length of around 13000 blocks. In general, players will load 4 regions apiece, so smaller servers should be able to safely lower this cap by a significant amount.
+* default: 640,000
+
 ## Deletion
 Settings for controlling the rate at which deletion considers area.
 
