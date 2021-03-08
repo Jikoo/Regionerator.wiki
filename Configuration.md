@@ -50,7 +50,8 @@ This can result in the cache bypassing its maximum size limits.
 * default: 500
 
 ### `cache.max-cache-size`
-* Maximum number of cached entries. Increase to reduce churn, decrease to reduce memory usage. The default is set to approximately 25x25 regions, which is a square with a side length of around 13000 blocks. In general, players will load 4 regions apiece, so smaller servers should be able to safely lower this cap by a significant amount.
+* Maximum number of cached entries. Increase to reduce churn, decrease to reduce memory usage. The default is set to approximately 25x25 regions, which is a square with a side length of around 13000 blocks. In general, players will load 4 regions apiece, so smaller servers should be able to safely lower this cap by a significant amount - 10 players loading 4 regions of 1024 chunks is a total of 40,960 entries.
+* Note: This is a soft cap! If you're using a profiler, don't be alarmed to see the cache size exceed this number,especially during or right after a cycle. It is only enforced when the cache is cleaned, which has a minimum frequency (`cache.minimum-expiration-frequency`) to prevent excess churn due to how fast chunks load and unload in Minecraft 1.14+.
 * default: 640,000
 
 ## Deletion
