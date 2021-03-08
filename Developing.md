@@ -64,7 +64,7 @@ public void hookRegionerator(MyAwesomePlugin plugin) {
     return;
   }
 
-  Regionerator regionerator = plugin.getPlugin(Regionerator.class)
+  Regionerator regionerator = JavaPlugin.getPlugin(Regionerator.class)
   PluginHook hook = new MyAwesomeHook(plugin);
   regionerator.addHook(hook);
 }
