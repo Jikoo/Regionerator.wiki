@@ -2,6 +2,7 @@
 * [[FAQ]]
 * [[Commands]]
 * [[Configuration]]
+  * [[Supported Plugins|Hooks]]
 * [[Testing]]
 
 **Developer Resources**
