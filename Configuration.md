@@ -57,6 +57,10 @@ This can result in the cache bypassing its maximum size limits.
 ## Deletion
 Settings for controlling the rate at which deletion considers area.
 
+### `deletion.start-paused`
+* Whether deletion should be paused on startup to prevent cycles from running.
+* default: false
+
 ### `deletion.recovery-time`
 * Recovery time in milliseconds between expensive operations. Recovery time is always waited between region checks.
 * default: 250
