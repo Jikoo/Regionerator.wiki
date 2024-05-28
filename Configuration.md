@@ -86,6 +86,29 @@ Per-world settings. All settings fall through to the entry "default" if not spec
 * Set to -1 to disable Regionerator in a world.
 * default: -1
 
+## Safe Login
+Attempt to prevent players dying on login due to regenerated area. Note that if you use some form of offline location editing, this will not work properly.
+
+### `safe-login.enabled`
+* Whether safe login is enabled. Note that the listeners will still be registered so that the feature is functional if enabled later - the data required to determine if a login is unsafe is not available otherwise.
+* default: true
+
+### `safe-login.rescue-if-safe`
+* Whether to always perform a rescue, even if the player is in a location that may not be dangerous.
+* default: false
+
+### `safe-login.try-top-block`
+* Whether to check if the top block at the player's location is a safe place.
+* default: true
+
+### `safe-login.try-respawn`
+* If top block is unused or unsafe, whether to use the player's respawn location if available.
+* default: true
+
+### `safe-login.world-override`
+* If top block and respawn location are not used, name of the world to spawn in. If not set or not available, current world will be used instead.
+* default: ""
+
 ## `hooks`
 * Child nodes are all supported plugins.
 * If the hook is enabled and the plugin is not present, Regionerator assumes you do not intend to use the plugin. If the plugin is present and fails usability, Regionerator will pause deletion automatically so as to not accidentally wipe out a protected area.
