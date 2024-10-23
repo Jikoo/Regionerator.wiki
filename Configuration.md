@@ -6,7 +6,7 @@ Flags prevent deletion for a configurable amount of time, allowing players to pr
 
 Default values cause a 9x9 chunk (144x144 blocks) around players to be flagged every 10 seconds.
 This means that unless players exceed a travel speed of 14.4 m/s (almost double the speed of a vanilla minecart) chunks will be continuously flagged as they pass.
-For more information on travel speeds, please check the [Minecraft Wiki](https://minecraft.gamepedia.com/Transportation#Methods). 
+For more information on travel speeds, please check the [Minecraft Wiki](https://minecraft.wiki/Transportation#Methods). 
 
 ### `flagging.seconds-per-flag`
 * Interval between periodic flagging of chunks around players in seconds.
