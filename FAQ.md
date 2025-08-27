@@ -3,6 +3,10 @@ A collection of frequently asked questions. Please check here first before openi
 ## What does this plugin actually do?
 Regionerator runs in the background, periodically trying to delete area that is considered disused from configured worlds. This results in reduced world size and refreshed area for exploration and mining.
 
+## How does Regionerator deal with custom worlds?
+Regionerator does not generate area, it only deletes it. Your world generator is responsible for providing new chunks when players explore into area that has been deleted. If your world generator and settings have not changed, it should generate identical chunks to the original area.  
+If you have not configured a world generator, you are likely using the vanilla world generator.
+
 ## My server is lagging! What can I do?
 Is this Regionerator's first run? If it is, try to stick it out - the initial run usually has a lot more area to delete, so it won't run as smoothly. If not, try reducing [[expensive-checks-between-recovery|Configuration#deletionexpensive-checks-between-recovery]].
 
