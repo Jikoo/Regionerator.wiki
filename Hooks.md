@@ -12,7 +12,7 @@ Regionerator provides several hooks out of the box to support protection plugins
 |[PlotSquared](https://github.com/IntellectualSites/PlotSquared)|✔️|
 |[PreciousStones](https://github.com/elBukkit/PreciousStones)|❌|
 |[RedProtect](https://www.spigotmc.org/resources/redprotect.15841/)|❌|
-|[Residence](https://www.spigotmc.org/resources/residence.11480/)<sup>1</sup>|❌|
+|[Residence](https://www.spigotmc.org/resources/residence.11480/)|✔️|
 |[Terrainer](https://github.com/chrisrnj/Terrainer)|✔️|
 |[Towny](https://github.com/ElgarL/Towny)|❌|
 |[WorldGuard](https://dev.bukkit.org/projects/worldguard)|✔️|
